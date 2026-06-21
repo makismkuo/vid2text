@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vid2text"
+version = "0.1.0"
+description = "视频下载 + 语音转文字工具。支持抖音 / Twitter(X) / B站 / YouTube 等。"
+requires-python = ">=3.9"
+dependencies = [
+    "yt-dlp",
+    "openai-whisper",
+    "opencc-python-reimplemented",
+]
+
+[project.optional-dependencies]
+fast = ["faster-whisper"]
+
+[project.scripts]
+vid2text = "vid2text.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
